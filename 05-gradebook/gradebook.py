@@ -64,7 +64,7 @@ def class_stats(students: list, weights=WEIGHTS) -> dict:
 def grade_distribution(students: list, weights=WEIGHTS) -> dict:
     scores = [final_score(student, weights) for student in students]
     grades = [letter_grade(score) for score in scores]
-    return {grade: grades.count(grade) for grade in grades}
+    return {letter: grades.count(letter) for letter in "ABCDF"}
 
 
 def top_students(students: list, n: int, weights=WEIGHTS) -> list:
@@ -72,3 +72,21 @@ def top_students(students: list, n: int, weights=WEIGHTS) -> list:
         students, key=lambda student: final_score(student, weights), reverse=True
     )
     return ranked[:n]
+
+
+def export_report(students: list, path: Path, weights=WEIGHTS) -> None:
+    ranked = sorted(students, key=lambda s: final_score(s, weights), reverse=True)
+
+    with open(path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=["name", "final", "letter"])
+        writer.writeheader()
+
+        for student in ranked:
+            score = final_score(student, weights)
+            writer.writerow(
+                {
+                    "name": student["name"],
+                    "final": f"{score:.2f}",
+                    "letter": f"{letter_grade(score)}",
+                }
+            )
