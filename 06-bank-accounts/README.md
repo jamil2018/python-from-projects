@@ -22,6 +22,27 @@ Model a small bank with different account types. This is your introduction to **
   main.py        # interactive menu
 ```
 
+## Tasks
+Complete these in order. Build a working plain `Account` (1–6) before savings, checking, bank, and the menu.
+
+1. [ ] **Scaffold files** — Create empty `accounts.py`, `bank.py`, and `main.py`.
+2. [ ] **Exception hierarchy** — Define `BankError`, then `InsufficientFundsError`, `WithdrawalLimitError`, and `AccountNotFoundError` as subclasses.
+3. [ ] **Base `Account`** — `__init__(owner)`, auto-unique `account_number`, read-only `balance` (`@property`), empty `transactions`. Money via `Decimal`.
+4. [ ] **`deposit`** — Accept `Decimal`/`int`/`str`/`float` via `Decimal(str(amount))`; reject ≤ 0 with `ValueError`; append a `"deposit"` transaction.
+5. [ ] **`withdraw` (base)** — Same amount rules; raise `InsufficientFundsError` if short; append a `"withdrawal"` transaction.
+6. [ ] **Dunders** — `__str__` like `Savings #1003 (Alice): $1,250.00`; `__eq__` by account number; optionally `__repr__`.
+7. [ ] **`SavingsAccount`** — `interest_rate`; override `withdraw` with `super()` + 3-per-month limit (`WithdrawalLimitError`); `apply_interest()` (month interest, reset withdrawal count).
+8. [ ] **`CheckingAccount`** — `overdraft_limit`; override `withdraw` with `super()` so balance can go to `-overdraft_limit`; $25 `"fee"` when going below zero; fail atomically if withdrawal + fee exceeds limit.
+9. [ ] **`Bank`** — `open_account(kind, owner, initial_deposit=0)` for `"savings"` / `"checking"`; `get`; all-or-nothing `transfer`; `total_deposits()`.
+10. [ ] **`main.py` menu** — Open, deposit, withdraw, transfer, statement, apply interest; catch exceptions and show friendly messages.
+11. [ ] **Run the checks** — `python -m pytest spec_tests -v` and fix until green.
+12. [ ] **Done-when checklist** — Balance not settable; both subclasses use `super()`; exceptions under `BankError`; `Decimal` everywhere; failed transfers leave balances unchanged.
+
+Stretch (after core is done):
+- [ ] JSON save/load (`to_dict` / `from_dict`)
+- [ ] `__lt__` for sorting by balance
+- [ ] Monthly statement (opening → transactions → closing)
+
 ## Core requirements
 
 ### `Account` (base class)
